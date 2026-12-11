@@ -9,30 +9,44 @@ function Cabecera({ nombre }) {
   )
 }
 
-function Producto({ nombre, precio, descripcion }) {
+function ListarCarta() {
+  const carta = [
+    { id: 1, nombre: "Café solo", precio: 1.2, descripcion: "Un café solo." },
+    { id: 2, nombre: "Cortado", precio: 1.4, descripcion: "Un cortado." },
+    { id: 3, nombre: "Té", precio: 1.5, descripcion: "Un té." },
+    { id: 4, nombre: "Tostada", precio: 2, descripcion: "El avocado-toast de toda la vida." },
+    { id: 5, nombre: "Zumo de naranja", precio: 2.2, descripcion: "Vitaminas a precio desorbitado." }
+  ];
+
   return (
-    <li><b>{nombre}</b><ul>
-      <li>{precio}</li>
-      <li>{descripcion}</li>
-    </ul></li>
-  )
+    <>
+      <h2>Carta</h2>
+      <ul>
+        {carta.map((p) => {
+          return(
+            <li key={p.id}>{p.nombre}<ul>
+              <li>ID: {p.id}</li>  
+              <li>Precio: {Number(p.precio).toLocaleString('es-ES', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+              })}€</li>
+              <li>Descripción: {p.descripcion}</li>
+            </ul></li>
+          );
+        })}
+      </ul>
+    </>
+  );
 }
 
 function App() {
-
   return (
     <>
       <Cabecera nombre={"Balmaseda"}/>
 
-      <ul>
-        <Producto nombre={"Café solo"} precio={1.2} descripcion={"Un café solo."} />
-        <Producto nombre={"Cortado"} precio={1.4} descripcion={"Un cortado."} />
-        <Producto nombre={"Té"} precio={1.5} descripcion={"Un té."} />
-        <Producto nombre={"Tostada"} precio={2} descripcion={"El avocado-toast de toda la vida."} />
-        <Producto nombre={"Zumo de naranja"} precio={2.2} descripcion={"Vitaminas a precio desorbitado."} />
-      </ul>
+      <ListarCarta />
     </>
-  )
+  );
 }
 
 export default App
