@@ -51,6 +51,9 @@ function ListarCarta() {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
               })}€
+              <button onClick={() => setPedido(pedido.filter((o) => o.id !== p.id))}>
+                Quitar
+              </button>
             </li>
           );
         })}
