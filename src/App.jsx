@@ -39,12 +39,26 @@ function ListarCarta() {
   );
 }
 
+function Oferta() {
+  const [oferta, setOferta] = useState(false);
+  return (
+    <div>
+      <button onClick={() => setOferta(!oferta)}>
+        {oferta ? "Ocultar oferta" : "Mostrar oferta"}
+      </button>
+      <p>{oferta && "Oferta: el segundo café sale a mitad de precio"}</p>
+    </div>
+  )
+}
+
 function App() {
   return (
     <>
       <Cabecera nombre={"Balmaseda"}/>
 
       <ListarCarta />
+
+      <Oferta />
     </>
   );
 }
