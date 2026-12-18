@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function Cabecera({ nombre }) {
@@ -9,13 +9,64 @@ function Cabecera({ nombre }) {
   )
 }
 
-const carta = [
-  { id: 1, nombre: "Café solo", precio: 1.2, descripcion: "Un café solo." },
-  { id: 2, nombre: "Cortado", precio: 1.4, descripcion: "Un cortado." },
-  { id: 3, nombre: "Té", precio: 1.5, descripcion: "Un té." },
-  { id: 4, nombre: "Tostada", precio: 2, descripcion: "El avocado-toast de toda la vida." },
-  { id: 5, nombre: "Zumo de naranja", precio: 2.2, descripcion: "Vitaminas a precio desorbitado." }
-];
+function Principal() {
+  const [pedido, setPedido] = useState([]);
+
+  const [carta, setCarta] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    async function cargarCarta() {
+      try {
+        const res = await fetch("/carta.json");
+
+        if (!res.ok) {
+          setError(true);
+          setCargando(false);
+          return;
+        }
+
+        const datos = await res.json();
+        setCarta(datos);
+        setCargando(false);
+      } catch {
+        setError(true);
+        setCargando(false);
+      }
+    }
+
+    cargarCarta();
+  }, []);
+
+  function agregarAlPedido(producto) {
+    setPedido([
+      ...pedido,
+      { id: Date.now(), nombre: producto.nombre, precio: producto.precio }
+    ]);
+  }
+
+  function quitarDelPedido(id) {
+    setPedido(pedido.filter((o) => o.id !== id));
+  }
+
+  if (cargando) {
+    return <p>Cargando...</p>
+  } 
+  if (error) {
+    return <p>No se ha podido cargar la carta</p>
+  }
+
+  return (
+    <>
+      <ListarCarta carta={carta} onPedir={agregarAlPedido} />
+
+      <Oferta />
+
+      <Pedido pedido={pedido} onQuitar={quitarDelPedido} />
+    </>
+  )
+}
 
 function ListarCarta({ carta, onPedir }) {
   return (
@@ -125,28 +176,11 @@ function Pedido({ pedido, onQuitar }) {
 }
 
 function App() {
-  const [pedido, setPedido] = useState([]);
-
-  function agregarAlPedido(producto) {
-    setPedido([
-      ...pedido,
-      { id: Date.now(), nombre: producto.nombre, precio: producto.precio }
-    ]);
-  }
-
-  function quitarDelPedido(id) {
-    setPedido(pedido.filter((o) => o.id !== id));
-  }
-
   return (
     <>
       <Cabecera nombre={"Balmaseda"} />
 
-      <ListarCarta carta={carta} onPedir={agregarAlPedido} />
-
-      <Oferta />
-
-      <Pedido pedido={pedido} onQuitar={quitarDelPedido} />
+      <Principal />
     </>
   );
 }
