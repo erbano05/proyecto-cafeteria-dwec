@@ -95,6 +95,7 @@ function Pedido({ pedido, onQuitar }) {
           value={nota}
           onChange={(e) => setNota(e.target.value)}
         />
+        <p>Caracteres: {nota.length}</p>
 
         <button type="submit">Enviar</button>
       </form>
